@@ -15,7 +15,7 @@ if(mt&&bm){let p=true;mt.addEventListener('click',()=>{if(p){bm.pause();mt.inner
 
 // Typewriter
 const te=document.getElementById('typed-text');
-if(te){const t=["I'm so sorry, Sipra... 💔","Please forgive me... 🥺","You're my everything... 💝","Your Jatin loves you... ❤️","Maaf karde baby... 🫶🏻"];let i=0,j=0,d=false;function ty(){const x=t[i];te.textContent=x.substring(0,j+(d?-1:1));j+=d?-1:1;if(!d&&j===x.length){d=true;setTimeout(ty,2000);return;}if(d&&j===0){d=false;i=(i+1)%t.length;setTimeout(ty,500);return;}setTimeout(ty,d?50:100);}ty();}
+if(te){const t=["I'm so sorry, Sristi... 💔","Please forgive me... 🥺","You're my everything... 💝","Your Jatin loves you... ❤️","Maaf karde baby... 🫶🏻"];let i=0,j=0,d=false;function ty(){const x=t[i];te.textContent=x.substring(0,j+(d?-1:1));j+=d?-1:1;if(!d&&j===x.length){d=true;setTimeout(ty,2000);return;}if(d&&j===0){d=false;i=(i+1)%t.length;setTimeout(ty,500);return;}setTimeout(ty,d?50:100);}ty();}
 
 // Stats Counter
 const st=document.querySelectorAll('.stat-number[data-target]');
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded',function(){
     const up=document.getElementById('uploadedPhoto');
     const uph=document.getElementById('uploadPlaceholder');
     if(!pp||!pi)return;
-    const saved=localStorage.getItem('sipraMemoryPhoto');
+    const saved=localStorage.getItem('sristiMemoryPhoto');
     if(saved){up.src=saved;up.style.display='block';uph.style.display='none';rb.style.display='inline-block';ub.textContent='📸 Change Photo';}
     pp.addEventListener('click',()=>pi.click());
     ub.addEventListener('click',e=>{e.stopPropagation();pi.click();});
@@ -51,13 +51,13 @@ document.addEventListener('DOMContentLoaded',function(){
         if(f.size>10*1024*1024){alert('❌ Photo 10MB se chhoti honi chahiye!');return;}
         const r=new FileReader();
         r.onload=function(ev){
-            try{localStorage.setItem('sipraMemoryPhoto',ev.target.result);}catch(e){alert('⚠️ Storage full!');return;}
+            try{localStorage.setItem('sristiMemoryPhoto',ev.target.result);}catch(e){alert('⚠️ Storage full!');return;}
             up.src=ev.target.result;up.style.display='block';uph.style.display='none';rb.style.display='inline-block';ub.textContent='📸 Change Photo';
             for(let i=0;i<15;i++){const e=document.createElement('span');e.textContent=['💝','💖','✨','🎉'][Math.floor(Math.random()*4)];e.style.cssText='position:fixed;pointer-events:none;font-size:'+(1+Math.random()*2)+'rem;top:50%;left:50%;z-index:9999;animation:uploadBurst '+(1+Math.random()*1.5)+'s ease-out forwards;--tx:'+((Math.random()-0.5)*400)+'px;--ty:'+((Math.random()-0.5)*400)+'px;';document.body.appendChild(e);setTimeout(()=>e.remove(),2000);}
         };
         r.readAsDataURL(f);
     });
-    rb.addEventListener('click',function(e){e.stopPropagation();if(confirm('Sach mein photo hatani hai? 🥺')){localStorage.removeItem('sipraMemoryPhoto');up.style.display='none';up.src='';uph.style.display='block';rb.style.display='none';ub.textContent='📸 Choose Photo';}});
+    rb.addEventListener('click',function(e){e.stopPropagation();if(confirm('Sach mein photo hatani hai? 🥺')){localStorage.removeItem('sristiMemoryPhoto');up.style.display='none';up.src='';uph.style.display='block';rb.style.display='none';ub.textContent='📸 Choose Photo';}});
     pp.addEventListener('dragover',function(e){e.preventDefault();this.style.borderColor='#ff6b9d';});
     pp.addEventListener('dragleave',function(e){e.preventDefault();this.style.borderColor='rgba(255,107,157,0.4)';});
     pp.addEventListener('drop',function(e){e.preventDefault();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){pi.files=e.dataTransfer.files;pi.dispatchEvent(new Event('change'));}});
